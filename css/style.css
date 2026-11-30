@@ -479,8 +479,13 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
 /* esta faixa e uma emenda entre o hero e os servicos, nao uma dobra:
    o espacamento e de tira, bem menor que o das secoes de verdade */
 .suppliers{
-  padding:36px 0 40px;
+  /* A faixa funciona como divisor entre o hero e os servicos, entao a
+     folga e igual em cima e embaixo. Ela vem toda daqui: a secao
+     seguinte zera o proprio padding-top na regra abaixo, senao as duas
+     folgas se somam e o vao de baixo fica o dobro do de cima. */
+  padding:clamp(40px,5vw,72px) 0;
 }
+.suppliers + .section{ padding-top:0; }
 .suppliers-title{
   margin:0 0 22px;
   text-align:center;
@@ -491,14 +496,32 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
   color:var(--muted);
 }
 .marquee{
-  overflow:visible;
   display:flex;
-  justify-content:center;
+  overflow:hidden;
+  /* as pontas somem no fundo em vez de cortar uma logo ao meio */
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);
+  mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent);
+}
+.marquee-track{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  /* o trilho tem o conjunto quatro vezes, entao uma volta e -25% */
+  will-change:transform;
+  animation:marcas 46s linear infinite;
+}
+/* -25% = uma copia das quatro que o trilho carrega */
+@keyframes marcas{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-25%); }
 }
 .suppliers-logos{
-  height:auto;
-  width:100%;
-  max-width:1000px;
+  flex:0 0 auto;
+  height:24px;
+  width:auto;
+  /* a folga entra como margem em todas as copias (e nao como gap) para a
+     soma do trilho ser exatamente 4x o mesmo bloco e o -25% fechar certo */
+  margin-right:56px;
   /* o arquivo vem com os logos em branco, feito para fundo escuro. O
      brightness(0) joga tudo para preto e o opacity devolve o peso de
      marca secundaria. Trocar o SVG por um colorido quebra isso. */
@@ -509,11 +532,15 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
 .section{ padding:clamp(72px,8vw,118px) 0; }
 
 .eyebrow{
-  display:flex; align-items:center; gap:9px;
+  display:flex; align-items:center; gap:10px;
   margin:0 0 26px;
   font-family:var(--font-sans);
-  font-size:13px;
-  letter-spacing:.02em;
+  /* rotulo em caixa alta com entreletra larga: mesma medida da
+     "MARCAS PRESENTES NAS NOSSAS OBRAS", entao as duas etiquetas da
+     pagina falam a mesma lingua */
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
   color:var(--muted);
 }
 .eyebrow-mark{
@@ -533,11 +560,22 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
 }
 
 .section-head{ margin-bottom:54px; }
-.section-head h2{
-  font-size:clamp(1.9rem,3.7vw,3.05rem);
+/* Titulo de seção: UMA regra para as cinco seções. Sobre e Orçamento
+   tinham escalas proprias (3rem e 2.9rem) e ficavam fora do padrao; se
+   precisar mudar o tamanho de um titulo, mude aqui, nao crie excecao.
+   O peso 400 deixa a serifa editorial em vez de institucional, e os
+   720px impedem a linha de esticar ate a largura toda em telas largas. */
+.section-head h2,
+.sobre-text h2,
+.form-side h2{
+  font-size:clamp(1.85rem,3.3vw,2.75rem);
+  font-weight:400;
+  max-width:720px;
   text-wrap:balance;
 }
-.section-head h2 em{ color:var(--green-700); }
+.section-head h2 em,
+.sobre-text h2 em,
+.form-side h2 em{ color:var(--green-700); }
 .section-lede{
   margin:18px 0 0;
   max-width:56ch;
@@ -628,7 +666,7 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
 .section-obras{ background:var(--surface); }
 
 .obras-rail{
-  --rail-gutter: max(24px, calc((100vw - var(--shell)) / 2 + 24px));
+  --rail-gutter: max(24px, calc((100% - var(--shell)) / 2 + 24px));
   display:flex;
   gap:16px;
   overflow-x:auto;
@@ -778,7 +816,8 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
 /* quem pede menos movimento fica com a esteira parada */
 @media (prefers-reduced-motion:reduce){
   .nomes-track--esq,
-  .nomes-track--dir{ animation:none; }
+  .nomes-track--dir,
+  .marquee-track{ animation:none; }
 }
 
 /* ============ COMO FUNCIONA ============ */
@@ -849,14 +888,16 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
   gap:60px;
   align-items:center;
 }
-.sobre-text h2{ font-size:clamp(1.9rem,3.6vw,3rem); margin-bottom:22px; }
-.sobre-text h2 em{ color:var(--green-700); }
-.sobre-text p{ color:var(--ink-2); font-size:1.03rem; margin:0 0 18px; max-width:52ch; }
+.sobre-text h2{ margin-bottom:22px; }
+/* nada de seletor generico de <p> aqui: ele atropelava o rotulo e o
+   lede desta secao, e era o que obrigava o .sobre-note ao !important */
 .sobre-note{
+  margin:0 0 18px;
   padding-left:20px;
   border-left:2px solid var(--green);
-  color:var(--muted) !important;
-  font-size:.98rem !important;
+  max-width:52ch;
+  color:var(--muted);
+  font-size:.98rem;
 }
 .sobre-list{
   list-style:none; margin:28px 0 0; padding:0;
@@ -934,9 +975,9 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
   gap:44px;
   align-items:start;
 }
-.form-side h2{ font-size:clamp(1.9rem,3.6vw,2.9rem); }
-.form-side h2 em{ color:var(--green-700); }
-.form-lede{ margin:18px 0 36px; color:var(--muted); max-width:52ch; }
+/* folgas proprias de cada contexto; o resto do lede vem da regra comum */
+.form-side .section-lede{ margin-bottom:36px; }
+.sobre-text .section-lede{ margin-bottom:18px; color:var(--ink-2); }
 
 .field{ display:flex; flex-direction:column; gap:7px; margin-bottom:16px; }
 .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
@@ -1252,6 +1293,20 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
 }
 
 @media (max-width:860px){
+  /* Abaixo de 860px entra o video vertical e o titulo cai numa faixa
+     clara da imagem, onde o veu original tinha so 0,18 de alfa: o
+     contraste do h1 com o branco ficava em 3,9:1 ao longo de todo o
+     video. Esta curva leva o alfa a ~0,46 naquela altura e o contraste
+     para ~7:1, o mesmo do subtitulo, sem apagar o fundo. */
+  .hero-veil{
+    background:
+      linear-gradient(180deg, rgba(10,14,10,.58) 0%, rgba(10,14,10,0) 38%),
+      linear-gradient(0deg,
+        rgba(8,12,8,.95) 0%,
+        rgba(8,12,8,.62) 45%,
+        rgba(8,12,8,.22) 75%,
+        rgba(8,12,8,0) 95%);
+  }
   .nav{
     position:absolute;
     top:calc(100% + 10px); left:24px; right:24px;
@@ -1310,10 +1365,11 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
   .nomes-chip::before{ width:42px; height:42px; }
   /* a folga do topo acompanha a das laterais */
   .hero{ padding:10px 0; }
-  .suppliers{ padding:28px 0 32px; }
   .suppliers-title{ margin:0 0 18px; }
-  .marquee-track{ gap:44px; }
-  .marquee-track img{ height:21px; }
+  /* no celular a faixa anda mais rapido porque a tela mostra menos de
+     uma volta; a logo menor evita que uma marca sozinha ocupe a largura */
+  .marquee-track{ animation-duration:30s; }
+  .suppliers-logos{ height:19px; margin-right:40px; }
   .hero-stage{
     min-height:calc(100vh - 32px);
     min-height:calc(100svh - 32px);

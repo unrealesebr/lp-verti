@@ -504,6 +504,8 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
      marca secundaria. Trocar o SVG por um colorido quebra isso. */
   filter:brightness(0) opacity(.55);
 }
+/* a grade so aparece no celular (ver a regra de 520px) */
+.suppliers-grid{ display:none; }
 
 /* ============ SEÇÕES ============ */
 .section{ padding:clamp(72px,8vw,118px) 0; }
@@ -1312,8 +1314,24 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
   .hero{ padding:10px 0; }
   .suppliers{ padding:28px 0 32px; }
   .suppliers-title{ margin:0 0 18px; }
-  .marquee-track{ gap:44px; }
-  .marquee-track img{ height:21px; }
+  /* no celular a faixa de logos vira grade de 2 colunas, logos maiores */
+  .suppliers-logos{ display:none; }
+  .suppliers-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px 16px;
+    margin:0;
+    padding:0;
+    list-style:none;
+    align-items:center;
+    justify-items:center;
+  }
+  .suppliers-grid img{
+    width:100%;
+    max-width:150px;
+    height:auto;
+    filter:brightness(0) opacity(.55);
+  }
   .hero-stage{
     min-height:calc(100vh - 32px);
     min-height:calc(100svh - 32px);

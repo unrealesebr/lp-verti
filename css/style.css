@@ -593,7 +593,6 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
   font-size:clamp(1.85rem,3.3vw,2.75rem);
   font-weight:400;
   max-width:720px;
-  text-wrap:balance;
 }
 .section-head h2 em,
 .sobre-text h2 em,

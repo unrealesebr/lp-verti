@@ -14,7 +14,7 @@
   --muted:        #6E756D;
 
   --bg:           #F3F2EE;
-  --surface:      #FFFFFF;
+  --surface:      #FAFAFA;
   --line:         #E2E1DB;
   --dark:         #141714;
 
@@ -371,7 +371,7 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
 
 .hero h1{
   font-size:clamp(2.4rem, 5.4vw, 4.35rem);
-  font-weight:500;
+  font-weight:400;
   margin-bottom:20px;
   text-wrap:balance;
 }

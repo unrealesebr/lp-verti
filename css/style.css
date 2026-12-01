@@ -573,7 +573,7 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
   grid-column:2;
 }
 
-@media (max-width:600px){
+@media (max-width:860px){
   .section-head{
     grid-template-columns:1fr;
   }

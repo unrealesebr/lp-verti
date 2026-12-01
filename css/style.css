@@ -559,7 +559,29 @@ h1 em, h2 em, p em, .contact-tagline em, .footer-brand em{
   clip-path:polygon(0 0,100% 0,50% 100%);
 }
 
-.section-head{ margin-bottom:54px; }
+.section-head{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+  margin-bottom:54px;
+}
+.section-head-left{
+  grid-column:1;
+}
+.section-head > .section-lede{
+  grid-column:2;
+}
+
+@media (max-width:600px){
+  .section-head{
+    grid-template-columns:1fr;
+  }
+  .section-head-left,
+  .section-head > .section-lede{
+    grid-column:1;
+  }
+}
 /* Titulo de seção: UMA regra para as cinco seções. Sobre e Orçamento
    tinham escalas proprias (3rem e 2.9rem) e ficavam fora do padrao; se
    precisar mudar o tamanho de um titulo, mude aqui, nao crie excecao.

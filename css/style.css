@@ -596,6 +596,16 @@ h1 em, h2 em, p em{
 @media (max-width:860px){
   .section-head{
     grid-template-columns:1fr;
+    /* os 48px eram a calha ENTRE as duas colunas; empilhado, viram um vão
+       vertical grande demais entre o título e o texto de apoio */
+    gap:10px;
+    margin-bottom:34px;
+  }
+  /* a dobra de serviços nasce colada na faixa de fornecedores (padding-top
+     zerado lá em cima, para as duas lerem como um bloco só no desktop).
+     Na tela estreita isso joga o rótulo e o título contra a faixa. */
+  .suppliers + .section{
+    padding-top:40px;
   }
   .section-head-left,
   .section-head > .section-lede{
@@ -614,6 +624,18 @@ h1 em, h2 em, p em{
   font-weight:400;
   max-width:720px;
 }
+/* Na tela estreita o título perde o piso fixo e passa a acompanhar a largura.
+   O piso de 1,85rem era maior que a coluna em telas de 360–375: "Você explica
+   o que precisa." estourava por 12px e jogava "precisa." sozinha numa linha.
+   Este bloco precisa vir DEPOIS da regra acima — mesma força de seletor, quem
+   decide é a ordem. */
+@media (max-width:860px){
+  .section-head h2,
+  .sobre-text h2,
+  .form-side h2{
+    font-size:clamp(1.6rem, 7.4vw, 1.95rem);
+  }
+}
 .section-head h2 em,
 .sobre-text h2 em,
 .form-side h2 em{ color:var(--green-700); }
@@ -622,6 +644,15 @@ h1 em, h2 em, p em{
   max-width:56ch;
   color:var(--muted);
   font-size:1.03rem;
+}
+
+/* No celular o cabeçalho centralizado precisa ler como UM bloco: rótulo,
+   título e apoio com o mesmo respiro curto entre si. Com 32px em cima e
+   28px embaixo as três peças pareciam três elementos soltos.
+   Depois das regras acima de propósito: mesma força, decide a ordem. */
+@media (max-width:860px){
+  .section-head-center .eyebrow{ margin-bottom:6px; }
+  .section-head-center > .section-lede{ margin-top:6px; }
 }
 .section-head-row{
   display:flex; align-items:flex-end; justify-content:space-between; gap:28px;
@@ -792,19 +823,11 @@ h1 em, h2 em, p em{
 }
 
 @media (max-width:860px){
-  /* sem largura para dividir em duas: a foto desce para o pe da faixa,
-     ocupando a largura toda, e o degrade vira de cima para baixo */
-  .cta-band{ padding-bottom:0; }
+  /* A foto sai: sem largura para dividir em duas ela virava uma tira de
+     180px no pé da faixa, que não mostrava obra nenhuma e só empurrava o
+     botão para longe do texto. A faixa preta fica só com o convite. */
   .cta-band-inner{ padding-right:0; }
-  .cta-band-media{
-    position:static;
-    width:100%;
-    height:180px;
-    margin-top:clamp(32px,6vw,44px);
-  }
-  .cta-band-media::before{
-    background:linear-gradient(180deg, var(--dark) 0%, rgba(20,23,20,0) 55%);
-  }
+  .cta-band-media{ display:none; }
 }
 
 /* ============ OBRAS ============ */
@@ -851,6 +874,10 @@ h1 em, h2 em, p em{
   text-decoration:underline;
   text-decoration-thickness:1px;
   text-underline-offset:5px;
+}
+/* no celular a pergunta encosta no título: as duas são a mesma fala */
+@media (max-width:860px){
+  .section-processo .eyebrow{ margin-bottom:6px; }
 }
 
 /* A terceira: o entalhe. Largura fixa de proposito — no Figma ele mede 193
@@ -1105,6 +1132,23 @@ h1 em, h2 em, p em{
   margin-bottom:5px;
 }
 
+/* Quebra escolhida à mão, que só vale enquanto a linha cabe: no celular a
+   coluna é estreita e o texto já quebra sozinho, então uma quebra forçada
+   ali deixaria uma linha curta no meio do parágrafo. */
+/* par da .quebra-larga: quebra que só existe na tela estreita, usada para
+   diagramar os textos de apoio em pirâmide invertida (cada linha mais
+   curta que a anterior, nenhuma palavra sozinha no fim) */
+.quebra-estreita{ display:none; }
+
+@media (max-width:860px){
+  .quebra-larga{ display:none; }
+  .quebra-estreita{ display:inline; }
+  /* O lede da direita existe para fechar o bloco do título em duas colunas.
+     No celular a coluna é uma só: alinhado à direita ele ficaria solto, com
+     o olho tendo de procurar o começo de cada linha. */
+  .section-head > .section-lede{ text-align:left; }
+}
+
 /* Os passos viraram um percurso: uma linha liga as três estações e se pinta
    de verde conforme a página rola. Os cards saíram — com fundo e borda, a
    linha só apareceria nos vãos entre eles, picotada. */
@@ -1353,7 +1397,13 @@ h1 em, h2 em, p em{
 /* sem position aqui de proposito: a lista mora no <body> com position
    fixed, e um relative neste wrapper viraria a ancora do retangulo de
    clique do .quick-field, que precisa se ancorar na caixa inteira */
-.sel-nativo{
+/* O <select> nativo fica no DOM como fonte da verdade, mas encolhido a 1px.
+   O seletor precisa ser mais forte que `.field select`, que vem antes e
+   dá width:100%: com ela vencendo, o select escondido media 343px dentro
+   de um celular de 375 e arrastava a página na horizontal. */
+.sel-nativo,
+.field select.sel-nativo,
+.quick-field select.sel-nativo{
   position:absolute;
   width:1px; height:1px;
   margin:-1px; padding:0; border:0;
@@ -1684,22 +1734,10 @@ h1 em, h2 em, p em{
   /* duas colunas ate 520px: em coluna unica a faixa de foto do card
      passava de 400px de altura e engolia a secao */
   .sobre-gallery{ grid-template-rows:repeat(3, 116px); }
-  /* Ele e fixo no canto inferior direito, entao enquanto o hero esta na
-     tela ele cai em cima do botao "Comecar" da barra de orcamento. So
-     entra depois que o hero sai de vista, quando passa a ser util. */
-  .float-cta{
-    display:flex; padding:16px;
-    opacity:0; visibility:hidden; pointer-events:none;
-    transform:translateY(10px) scale(.92);
-    transition:opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
-  }
-  .float-cta.aparece{
-    opacity:1; visibility:visible; pointer-events:auto;
-    transform:none;
-  }
-  .float-cta span{ display:none; }
-  /* espaço para o botão flutuante não cobrir o rodapé */
-  .footer-bottom{ padding-bottom:92px; }
+  /* O botão flutuante sai do celular. Sem o rótulo ele virava um círculo
+     verde sem contexto, pousado por cima do conteúdo — e a página já
+     oferece o mesmo caminho em quatro lugares pelo caminho da rolagem. */
+  .float-cta{ display:none; }
 }
 
 @media (max-width:520px){

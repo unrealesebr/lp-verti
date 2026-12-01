@@ -14,7 +14,7 @@
      o celular segura o arquivo antigo. Subir esse numero a cada
      publicacao faz o navegador buscar a versao nova na hora. -->
 <link rel="stylesheet" href="css/fonts.css?v=6">
-<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/style.css?v=47">
 </head>
 <body>
 
@@ -39,8 +39,7 @@
       <header class="site-header">
         <div class="header-inner">
           <a href="#topo" class="brand" aria-label="VERTI — página inicial">
-            <img src="materiais/logo-marca.png" alt="" class="brand-mark">
-            <img src="materiais/logo-nome.png" alt="VERTI" class="brand-name">
+            <img class="brand-logo" src="materiais/logo-verti.svg" alt="VERTI" width="2585" height="573">
           </a>
 
           <nav class="nav" id="nav">
@@ -242,64 +241,72 @@
     </div>
   </div>
 
-  <!-- Esteira de obras. O HTML traz o conjunto UMA vez; o JS clona ele mais
-       duas e liga a animação, entao o -33.333% da volta cai exatamente sobre
-       a copia seguinte. Sem JS fica um trilho de rolagem normal, com as
-       mesmas obras. -->
-  <div class="obras-rail" id="obras-rail">
-    <div class="obras-track" id="obras-track">
-    <article class="obra obra-photo">
+  <!-- Bento de ponta a ponta: a grade sangra nas duas bordas da tela, sem
+       shell. As faixas escuras entre os quadros sao o `gap` deixando o fundo
+       da secao aparecer — nao ha borda desenhada em quadro nenhum.
+       O JS da esteira procura #obras-rail/#obras-track; sem esses ids ele
+       simplesmente nao liga, e nada precisa ser removido de la. -->
+  <div class="obras-bento">
+    <article class="obra obra-photo b1">
       <img src="materiais/obras/plateau-fachada.jpg" alt="Fachada do empreendimento Plateau d'Or" loading="lazy">
+      <span class="obra-area">Predial</span>
       <div class="obra-info">
-        <span class="obra-area">Predial</span>
         <h3>Plateau d'Or</h3>
         <p>Execução de fachada, estrutura e escadaria.</p>
       </div>
     </article>
 
-    <article class="obra obra-photo">
+    <article class="obra obra-photo b2">
       <img src="materiais/obras/jacaranda-piscina.jpg" alt="Área de piscina do Portal do Sol Mendanha" loading="lazy">
+      <span class="obra-area">Residencial</span>
       <div class="obra-info">
-        <span class="obra-area">Residencial</span>
         <h3>Portal do Sol Mendanha</h3>
         <p>Área de lazer, varanda e escada em projeto residencial.</p>
       </div>
     </article>
 
-    <article class="obra obra-photo">
-      <img src="materiais/obras/plastica-recepcao.jpg" alt="Recepção da Acasa da Plástica" loading="lazy">
+    <article class="obra obra-photo b3">
+      <img src="materiais/obras/plastica-lounge.jpg" alt="Lounge com jardim vertical da Acasa da Plástica" loading="lazy">
+      <span class="obra-area">Comercial</span>
       <div class="obra-info">
-        <span class="obra-area">Comercial</span>
+        <h3>Acasa da Plástica · lounge</h3>
+        <p>Jardim vertical, marcenaria e iluminação de cena.</p>
+      </div>
+    </article>
+
+    <article class="obra obra-photo b4">
+      <img src="materiais/obras/plastica-recepcao.jpg" alt="Recepção da Acasa da Plástica" loading="lazy">
+      <span class="obra-area">Comercial</span>
+      <div class="obra-info">
         <h3>Acasa da Plástica</h3>
         <p>Recepção, lounge e fachada entregues com acabamento fino.</p>
       </div>
     </article>
 
-    <article class="obra obra-photo">
+    <article class="obra obra-photo b6">
       <img src="materiais/obras/plateau-estrutura.jpg" alt="Estrutura em execução no Plateau d'Or" loading="lazy">
+      <span class="obra-area">Predial</span>
       <div class="obra-info">
-        <span class="obra-area">Predial</span>
         <h3>Plateau d'Or · estrutura</h3>
         <p>Acompanhamento de obra do contrapiso ao acabamento.</p>
       </div>
     </article>
 
-    <article class="obra obra-photo">
+    <article class="obra obra-photo b5">
       <img src="materiais/obras/jacaranda-varanda.jpg" alt="Varanda do Portal do Sol Mendanha" loading="lazy">
+      <span class="obra-area">Residencial</span>
       <div class="obra-info">
-        <span class="obra-area">Residencial</span>
         <h3>Portal do Sol Mendanha · varanda</h3>
         <p>Marcenaria, iluminação e revestimentos integrados.</p>
       </div>
     </article>
 
-    <article class="obra obra-card">
+    <article class="obra obra-card b7">
       <span class="obra-area">Próxima obra</span>
       <h3>A sua pode ser a próxima.</h3>
       <p>Conte o que você precisa e receba nosso retorno em até 24 horas.</p>
       <span class="obra-tag">Solicitar orçamento</span>
     </article>
-    </div>
   </div>
 
   <!-- Esteira de nomes. Cada trilho traz o mesmo conjunto QUATRO vezes e
@@ -361,10 +368,18 @@
 </section>
 
 <!-- ============ COMO FUNCIONA ============ -->
-<section class="section" id="processo">
+<section class="section section-processo" id="processo">
+  <!-- Entalhe do encaixe, desenhado no Figma. O traçado é o pedaço do topo
+       do painel, com a cor da dobra DE CIMA: é ela que aparece dentro do
+       recorte. A seta verde vai junto, no mesmo desenho, para nunca sair
+       do lugar quando a tela muda de tamanho. -->
+  <svg class="dobra-encaixe" viewBox="0 0 192.91 62" aria-hidden="true" focusable="false">
+    <path d="M0 0 C11.32 0 22.23 4.268 30.54 11.952 L65.91 44.639 C83.16 60.575 109.75 60.575 127 44.639 L162.37 11.952 C170.68 4.268 181.59 0 192.91 0 Z" fill="#FAFAFA"/>
+    <path d="M93.37 29.23 C94.97 31.16 97.93 31.16 99.53 29.23 L112.75 13.29 C114.92 10.69 113.06 6.74 109.68 6.74 H83.22 C79.84 6.74 77.98 10.69 80.14 13.29 Z" fill="#1BA94C"/>
+  </svg>
   <div class="shell">
     <div class="section-head section-head-center reveal">
-      <p class="eyebrow"><span class="eyebrow-mark"></span> Como funciona</p>
+      <p class="eyebrow">Como funciona?</p>
       <h2>Você explica o que precisa.<br><em>A VERTI facilita o caminho.</em></h2>
       <p class="section-lede">Solicitar um serviço é simples:</p>
     </div>
@@ -521,13 +536,13 @@
           </div>
 
           <p class="field-hint" data-so-em="orcamento">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"/></svg>
             Tem fotos ou vídeos do espaço? Pode enviar direto na conversa do WhatsApp,
             logo depois de mandar esta solicitação.
           </p>
 
           <p class="field-hint" data-so-em="parceiro" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-4,48a12,12,0,1,1-12,12A12,12,0,0,1,124,72Zm12,112a16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40a8,8,0,0,1,0,16Z"/></svg>
             Tem fotos de obras que você já entregou? Pode mandar na conversa do
             WhatsApp, logo depois de enviar este cadastro.
           </p>
@@ -545,13 +560,12 @@
       </div>
 
       <aside class="contact-card reveal" id="parceiro">
-        <img class="contact-logo" src="materiais/logo-nome.png" alt="VERTI">
-        <p class="contact-tagline">Boas pessoas <em>fazendo boas obras.</em></p>
+        <img class="contact-brand" src="materiais/logo-verti.svg" alt="VERTI" width="2585" height="573">
 
         <ul class="contact-list">
           <li>
             <span class="ci" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M152.58,145.23l23,11.48A24,24,0,0,1,152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155ZM232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-40,24a8,8,0,0,0-4.42-7.16l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88A40,40,0,0,0,192,152Z"/></svg>
             </span>
             <div>
               <strong>WhatsApp</strong>
@@ -560,7 +574,7 @@
           </li>
           <li>
             <span class="ci" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+              <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>
             </span>
             <div>
               <strong>suporte@verti.com.br</strong>
@@ -586,8 +600,7 @@
   <div class="shell">
     <div class="footer-top">
       <a href="#topo" class="footer-brand" aria-label="VERTI — voltar ao topo">
-        <img src="materiais/logo-marca.png" alt="" class="footer-mark">
-        <img src="materiais/logo-nome.png" alt="VERTI" class="footer-name">
+        <img class="footer-logo" src="materiais/logo-verti.svg" alt="VERTI" width="2585" height="573">
       </a>
 
       <!-- Os dois canais que existem de verdade. O href do WhatsApp é
@@ -596,12 +609,12 @@
       <ul class="footer-canais">
         <li>
           <a class="canal" id="footer-whatsapp" href="#orcamento" aria-label="Falar com a VERTI no WhatsApp">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M152.58,145.23l23,11.48A24,24,0,0,1,152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155ZM232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-40,24a8,8,0,0,0-4.42-7.16l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88A40,40,0,0,0,192,152Z"/></svg>
           </a>
         </li>
         <li>
           <a class="canal" href="mailto:suporte@verti.com.br" aria-label="Enviar e-mail para a VERTI">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></svg>
           </a>
         </li>
       </ul>
@@ -626,11 +639,11 @@
 </footer>
 
 <a href="#orcamento" class="float-cta" aria-label="Solicitar orçamento">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+  <svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M152.58,145.23l23,11.48A24,24,0,0,1,152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155ZM232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-40,24a8,8,0,0,0-4.42-7.16l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88A40,40,0,0,0,192,152Z"/></svg>
   <span>Solicitar orçamento</span>
 </a>
 
-<script src="js/select.js?v=6"></script>
-<script src="js/main.js?v=9"></script>
+<script src="js/select.js?v=8"></script>
+<script src="js/main.js?v=12"></script>
 </body>
 </html>

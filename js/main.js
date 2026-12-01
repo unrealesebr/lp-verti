@@ -329,3 +329,71 @@ if (typewriterEl) {
   setTimeout(type, pauseTime);
 }
 
+/* ============================================================
+   O percurso do "Como funciona"
+
+   A linha verde percorre as tres estacoes em laco: enche de cima a baixo,
+   segura um instante, apaga e recomeca. As estacoes acendem conforme a
+   linha chega em cada uma.
+
+   O laco so roda enquanto a dobra esta na tela — fora dela o rAF e
+   desligado, entao a pagina nao gasta quadro com o que ninguem ve.
+
+   Quem pede menos movimento recebe o percurso pronto: linha inteira e as
+   tres estacoes acesas, sem laco.
+   ============================================================ */
+const trilha = document.querySelector('.steps');
+if (trilha) {
+  const estacoes = [...trilha.querySelectorAll('li')];
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // distancias medidas a partir do centro da primeira estacao
+  const medir = () => {
+    const base = trilha.getBoundingClientRect().top;
+    const centro = li => li.querySelector('.step-num').getBoundingClientRect().top - base + 22;
+    const centros = estacoes.map(centro);
+    return { centros, total: centros[centros.length - 1] - centros[0] };
+  };
+
+  let { centros, total } = medir();
+  addEventListener('resize', () => { ({ centros, total } = medir()); });
+
+  const desenhar = (andado, opacidade) => {
+    trilha.style.setProperty('--avanco', `${andado}px`);
+    trilha.style.setProperty('--brilho', opacidade);
+    estacoes.forEach((li, i) => {
+      li.classList.toggle('is-ativa', andado >= centros[i] - centros[0] - 1);
+    });
+  };
+
+  if (calmo) {
+    desenhar(total, 1);
+  } else {
+    const ENCHE = 3200, SEGURA = 1100, APAGA = 600, ESPERA = 500;
+    const CICLO = ENCHE + SEGURA + APAGA + ESPERA;
+    // desaceleracao no fim do trajeto, para a linha chegar e nao bater
+    const suave = t => 1 - Math.pow(1 - t, 3);
+
+    let inicio = null, rodando = false, quadro = 0;
+
+    const passo = agora => {
+      if (inicio === null) inicio = agora;
+      const t = (agora - inicio) % CICLO;
+
+      if (t < ENCHE)                   desenhar(total * suave(t / ENCHE), 1);
+      else if (t < ENCHE + SEGURA)     desenhar(total, 1);
+      else if (t < ENCHE + SEGURA + APAGA) desenhar(total, 1 - (t - ENCHE - SEGURA) / APAGA);
+      else                             desenhar(0, 0);
+
+      quadro = requestAnimationFrame(passo);
+    };
+
+    const ligar = () => { if (!rodando) { rodando = true; inicio = null; quadro = requestAnimationFrame(passo); } };
+    const desligar = () => { if (rodando) { rodando = false; cancelAnimationFrame(quadro); } };
+
+    new IntersectionObserver(
+      ([alvo]) => alvo.isIntersecting ? ligar() : desligar(),
+      { threshold: 0.2 }
+    ).observe(trilha);
+  }
+}

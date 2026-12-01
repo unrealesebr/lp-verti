@@ -5,10 +5,15 @@
    entra apenas no link do WhatsApp montado no envio do formulário.
    Formato: código do país + DDD + número, só dígitos.
    ============================================================ */
-const WHATSAPP = '5562983019400';
+const WHATSAPP = '5562984120727';
 
 /* marca que o JS está ativo — libera as animações de entrada */
 document.documentElement.classList.add('has-js');
+
+/* botão de WhatsApp do rodapé: o href nasce apontando para o formulário e
+   só aqui vira o link direto, para o número não ficar escrito no HTML */
+const zapRodape = document.getElementById('footer-whatsapp');
+if (zapRodape) zapRodape.href = `https://wa.me/${WHATSAPP}`;
 
 /* ---------- vídeo do hero ---------- */
 /* Há duas versões: 16:9 para o desktop e 9:16 para o celular, onde a
@@ -61,27 +66,25 @@ nav.querySelectorAll('a').forEach(link => {
   });
 });
 
-/* ---------- carrossel de obras ---------- */
+/* ---------- esteira de obras ---------- */
+/* O HTML tem o conjunto uma vez so. Aqui ele e clonado mais duas vezes e a
+   animacao e ligada: o trilho anda -33,333% e a volta cai exatamente sobre
+   a copia seguinte, sem vao na emenda. Mudar o numero de copias obriga a
+   mudar a porcentagem do keyframe junto. */
 const rail = document.getElementById('obras-rail');
-const prev = document.getElementById('obras-prev');
-const next = document.getElementById('obras-next');
+const track = document.getElementById('obras-track');
 
-const step = () => {
-  const card = rail.querySelector('.obra');
-  return card ? card.offsetWidth + 16 : 320;
-};
-
-const syncNav = () => {
-  const max = rail.scrollWidth - rail.clientWidth - 4;
-  prev.disabled = rail.scrollLeft <= 4;
-  next.disabled = rail.scrollLeft >= max;
-};
-
-prev.addEventListener('click', () => rail.scrollBy({ left: -step() }));
-next.addEventListener('click', () => rail.scrollBy({ left: step() }));
-rail.addEventListener('scroll', syncNav, { passive: true });
-window.addEventListener('resize', syncNav);
-syncNav();
+if (rail && track) {
+  const set = [...track.children];
+  for (let i = 0; i < 2; i++) {
+    set.forEach(card => {
+      const copia = card.cloneNode(true);
+      copia.setAttribute('aria-hidden', 'true');
+      track.appendChild(copia);
+    });
+  }
+  rail.classList.add('is-looping');
+}
 
 /* ---------- reveal no scroll ---------- */
 const observer = new IntersectionObserver((entries) => {
@@ -127,12 +130,62 @@ quickbar.addEventListener('submit', (e) => {
   setTimeout(() => document.getElementById('nome').focus({ preventScroll: true }), 650);
 });
 
-/* ---------- atalho "seja um parceiro" ---------- */
-document.getElementById('btn-parceiro').addEventListener('click', () => {
-  campoServico.value = 'Quero ser parceiro da VERTI';
-  campoServico.dispatchEvent(new Event('change', { bubbles: true }));
+/* ---------- abas de intenção do formulário ---------- */
+/* Os campos sao os mesmos nas duas abas; o que muda sao rotulos, exemplos,
+   o aviso do fim e a mensagem que vai para o WhatsApp. Cada elemento que
+   muda carrega os dois textos em data-orcamento / data-parceiro (ou
+   data-ph-* para placeholder), entao aqui so se escolhe qual vale. */
+let intencao = 'orcamento';
+const abas = [...document.querySelectorAll('.form-tab')];
+
+const trocarIntencao = (nova) => {
+  intencao = nova;
+
+  abas.forEach(aba => {
+    const ativa = aba.dataset.intencao === nova;
+    aba.classList.toggle('is-active', ativa);
+    aba.setAttribute('aria-selected', String(ativa));
+  });
+
+  document.querySelectorAll('[data-orcamento]').forEach(el => {
+    el.textContent = el.dataset[nova];
+  });
+
+  document.querySelectorAll('[data-ph-orcamento]').forEach(el => {
+    el.placeholder = el.dataset[nova === 'orcamento' ? 'phOrcamento' : 'phParceiro'];
+  });
+
+  document.querySelectorAll('[data-so-em]').forEach(el => {
+    el.hidden = el.dataset.soEm !== nova;
+  });
+
+  /* o select.js lê o <label> uma vez só, na inicialização, para nomear o
+     gatilho: sem isto o leitor de tela continuaria anunciando "Serviço
+     desejado" na aba de parceiro */
+  document.querySelectorAll('#form-orcamento .field').forEach(campo => {
+    const tag = campo.querySelector('label');
+    const gatilho = campo.querySelector('.sel-gatilho');
+    if (tag && gatilho) gatilho.setAttribute('aria-label', tag.textContent.trim());
+  });
+};
+
+abas.forEach(aba => {
+  aba.addEventListener('click', () => trocarIntencao(aba.dataset.intencao));
+});
+
+/* os dois atalhos de "parceiro" da pagina abrem o formulario ja na aba certa */
+const irParaParceiro = () => {
+  trocarIntencao('parceiro');
   document.getElementById('orcamento').scrollIntoView({ behavior: 'smooth' });
   setTimeout(() => document.getElementById('nome').focus({ preventScroll: true }), 650);
+};
+
+document.getElementById('btn-parceiro').addEventListener('click', irParaParceiro);
+document.querySelectorAll('a[href="#parceiro"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    irParaParceiro();
+  });
 });
 
 /* ---------- envio do formulário ---------- */
@@ -172,15 +225,19 @@ form.addEventListener('submit', (e) => {
   feedback.classList.remove('is-error');
   feedback.textContent = 'Tudo certo — abrindo o WhatsApp da VERTI...';
 
+  const parceiro = intencao === 'parceiro';
+
   const linhas = [
-    'Olá, VERTI! Quero solicitar um orçamento.',
+    parceiro
+      ? 'Olá, VERTI! Quero ser parceiro.'
+      : 'Olá, VERTI! Quero solicitar um orçamento.',
     '',
     `Nome: ${document.getElementById('nome').value.trim()}`,
     `WhatsApp: ${tel.value.trim()}`,
     email.value.trim() ? `E-mail: ${email.value.trim()}` : null,
-    `Serviço: ${campoServico.value}`,
+    `${parceiro ? 'Especialidade' : 'Serviço'}: ${campoServico.value}`,
     '',
-    'Sobre o projeto:',
+    parceiro ? 'Sobre o meu trabalho:' : 'Sobre o projeto:',
     campoDescricao.value.trim()
   ].filter(Boolean);
 

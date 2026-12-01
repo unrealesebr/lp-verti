@@ -14,7 +14,7 @@
      o celular segura o arquivo antigo. Subir esse numero a cada
      publicacao faz o navegador buscar a versao nova na hora. -->
 <link rel="stylesheet" href="css/fonts.css?v=6">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
 
@@ -127,22 +127,18 @@
 <section class="suppliers">
   <div class="shell">
     <p class="suppliers-title">Marcas presentes nas nossas obras</p>
+    <!-- Mesma ideia da esteira de nomes: o trilho traz o conjunto QUATRO
+         vezes e anda -25%, entao a volta cai exatamente sobre a copia
+         seguinte e nao aparece vao na emenda. Mudar o numero de copias
+         obriga a mudar a porcentagem do keyframe junto. So a primeira
+         copia descreve as marcas; as outras sao repeticao visual. -->
     <div class="marquee">
-      <img class="suppliers-logos" src="materiais/fornecedores.svg" alt="Votorantim, Gerdau, Ciplan, Tigre, Suvinil, Portinari, Roca, Legrand, Blindex e Deca">
-      <!-- no celular a faixa vira grade de 5 colunas, uma logo por vez,
-           para as marcas nao ficarem minusculas numa linha so -->
-      <ul class="suppliers-grid">
-        <li><img src="materiais/fornecedores/votorantim.svg" alt="Votorantim"></li>
-        <li><img src="materiais/fornecedores/gerdau.svg" alt="Gerdau"></li>
-        <li><img src="materiais/fornecedores/ciplan.svg" alt="Ciplan"></li>
-        <li><img src="materiais/fornecedores/tigre.svg" alt="Tigre"></li>
-        <li><img src="materiais/fornecedores/suvinil.svg" alt="Suvinil"></li>
-        <li><img src="materiais/fornecedores/portinari.svg" alt="Portinari"></li>
-        <li><img src="materiais/fornecedores/roca.svg" alt="Roca"></li>
-        <li><img src="materiais/fornecedores/legrand.svg" alt="Legrand"></li>
-        <li><img src="materiais/fornecedores/blindex.svg" alt="Blindex"></li>
-        <li><img src="materiais/fornecedores/deca.svg" alt="Deca"></li>
-      </ul>
+      <div class="marquee-track">
+        <img class="suppliers-logos" src="materiais/fornecedores.svg" alt="Votorantim, Gerdau, Ciplan, Tigre, Suvinil, Portinari, Roca, Legrand, Blindex e Deca">
+        <img class="suppliers-logos" src="materiais/fornecedores.svg" alt="" aria-hidden="true">
+        <img class="suppliers-logos" src="materiais/fornecedores.svg" alt="" aria-hidden="true">
+        <img class="suppliers-logos" src="materiais/fornecedores.svg" alt="" aria-hidden="true">
+      </div>
     </div>
   </div>
 </section>
@@ -223,6 +219,10 @@
       <div>
         <p class="eyebrow"><span class="eyebrow-mark"></span> Obras</p>
         <h2>Projetos que saíram do papel<br><em>e viraram entrega.</em></h2>
+        <p class="section-lede">
+          Obras residenciais, comerciais e prediais executadas pela VERTI,
+          da estrutura ao acabamento.
+        </p>
       </div>
       <div class="carousel-nav">
         <button class="cnav" id="obras-prev" aria-label="Obra anterior">
@@ -393,7 +393,7 @@
       <div class="sobre-text reveal">
         <p class="eyebrow"><span class="eyebrow-mark"></span> Sobre a VERTI</p>
         <h2>Experiência que<br><em>constrói confiança.</em></h2>
-        <p>
+        <p class="section-lede">
           São 12 anos de atuação empresarial e mais de 10.000 m² construídos. Uma trajetória
           que reúne conhecimento, experiência e compromisso com cada projeto.
         </p>
@@ -442,7 +442,7 @@
       <div class="form-side reveal">
         <p class="eyebrow"><span class="eyebrow-mark"></span> Solicite seu orçamento</p>
         <h2>Seu projeto começa com <em>uma solicitação.</em></h2>
-        <p class="form-lede">
+        <p class="section-lede">
           Conte o que você precisa, compartilhe os detalhes e, se possível, envie fotos
           ou vídeos. Nossa equipe entrará em contato em até 24 horas.
         </p>
